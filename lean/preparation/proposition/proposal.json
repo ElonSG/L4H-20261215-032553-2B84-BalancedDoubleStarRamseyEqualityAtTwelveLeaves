@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Decide whether $R^3_2(D(12,12))=26$. Equivalently, does every three-edge-colouring of $K_{26}$ contain a copy of $D(12,12)$ whose edges omit at least one colour?",
+      "id": "fixed-ramsey-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ χ : SimpleGraph.TopEdgeLabeling (Fin 26) (Fin 3),\n    ∃ (c : Fin 3) (f : (Bool ⊕ (Fin 12 ⊕ Fin 12)) ↪ Fin 26),\n      let G : SimpleGraph (Fin 26) := (χ.labelGraph c)ᶜ\n      G.Adj (f (.inl false)) (f (.inl true)) ∧\n      (∀ i : Fin 12, G.Adj (f (.inl false)) (f (.inr (.inl i)))) ∧\n      (∀ i : Fin 12, G.Adj (f (.inl true)) (f (.inr (.inr i))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each edge of the complete graph $K_n$ is assigned one of three available colours. Colours may be unused.",
+      "id": "complete-host-colouring",
+      "lean_fragment": "∀ χ : SimpleGraph.TopEdgeLabeling (Fin 26) (Fin 3),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The omitted colour may depend on the colouring and the copy.",
+      "id": "common-omitted-colour",
+      "lean_fragment": "∃ (c : Fin 3) (f : (Bool ⊕ (Fin 12 ⊕ Fin 12)) ↪ Fin 26),\n      let G : SimpleGraph (Fin 26) := (χ.labelGraph c)ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy uses distinct vertices, and extra edges among those vertices are allowed.",
+      "id": "injective-ordinary-copy",
+      "lean_fragment": "(f : (Bool ⊕ (Fin 12 ⊕ Fin 12)) ↪ Fin 26)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two adjacent centres",
+      "id": "centre-edge",
+      "lean_fragment": "G.Adj (f (.inl false)) (f (.inl true))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each joined to its own twelve pendant vertices",
+      "id": "two-leaf-families",
+      "lean_fragment": "(∀ i : Fin 12, G.Adj (f (.inl false)) (f (.inr (.inl i)))) ∧\n      (∀ i : Fin 12, G.Adj (f (.inl true)) (f (.inr (.inr i))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6183beb495451f9a058c627e2eb4911ee304d19a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the equality test as a question about edge colourings. For each colouring it asks for two adjacent centres and twelve leaves at each centre, using twenty-six distinct vertices in all. One colour must be absent from the centre edge and every leaf edge. The counterexample answers the equality question in the negative.",
+      "credit": "Amir Khamseh and Mohammad Hassan Safareh posed the question in their December 2026 preprint. Trureturing supplied a colouring that rules out every such copy at this order.",
+      "motivation": "A double star with twelve leaves at each centre has twenty-six vertices. The paper asks whether a complete graph of that order already guarantees a copy whose tree edges omit a common colour.",
+      "statement": "Decide whether $R^3_2(D(12,12))=26$. Equivalently, does every three-edge-colouring of $K_{26}$ contain a copy of $D(12,12)$ whose edges omit at least one colour?",
+      "title": "Three-colour Ramsey equality for a double star with twelve leaves at each centre"
+    },
+    "zh": {
+      "contribution": "冻结命题用边染色来表达取等问题。对每份染色，它要求选出两个相连的中心和各自的十二个叶顶点，所有顶点互异，中心边与全部叶边共同避开一种颜色。反例因此否证了这个等式。",
+      "credit": "Amir Khamseh 与 Mohammad Hassan Safareh 在二〇二六年十二月的预印本中提出这个问题。Trureturing 给出了一个在该阶数排除所有这类副本的染色。",
+      "motivation": "每个中心各有十二个叶顶点的双星共有二十六个顶点。论文问，同阶完全图的任意三色边染色是否都能找到一个副本，使它的树边共同避开一种颜色。",
+      "statement": "判定 $R^3_2(D(12,12))=26$ 是否成立。等价地，完全图 $K_{26}$ 的任意三边染色是否都含有一个 $D(12,12)$ 的副本，其边共同避开至少一种颜色？",
+      "title": "每侧十二叶的双星是否达到三色避色拉姆齐数的树阶下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032553-2B84-BalancedDoubleStarRamseyEqualityAtTwelveLeaves",
+  "review_scope": {
+    "boundary_cases": "n≤25 时宿主顶点数不足。n=26 时单射自动双射，普通副本恰使用全部宿主顶点。坏染色限制到任意更小阶仍为坏染色。若 P(26) 成立，任意更大阶染色限制到一个 26 点子集即得到副本。颜色允许用一至三种，副本可遗漏多于一种。",
+    "correspondence": {
+      "conclusion": "目标断言 P(26)。树阶下界给出 R^3_2(D(12,12))≥26，因此 P(26) 与 R^3_2(D(12,12))=26 双向等价。上游的坏染色给出 ¬P(26)，从而 R^3_2(D(12,12))≥27。",
+      "correspondence": "本版 README 第 5、28 行写出同一等号和等价的染色问句，第 13 行给出副本条件、最小阶定义和树阶下界。登记的中英假设给出同样的定义。Target 第 4–9 行先对每一个染色 χ 量化，再取一个颜色 c 和一个顶点单射 f。中心边与各十二条左右叶边全部在同一 c 色子图的补图中检验。",
+      "definitions": "令 P(n) 表示每个 K_n 的三色边染色都含有一个普通 D(12,12) 副本，副本的全部树边共同遗漏至少一种颜色。按第 1 页 Definition 1.1，R^3_2(D(12,12)) 是使 P(n) 成立的最小 n。双星由两个相连的中心和各自的十二个叶顶点组成。https://arxiv.org/pdf/2612.18292v1#page=1",
+      "hypotheses": "固定 a=12、t=3，检验的宿主为完整的 K_26。三种颜色可用且允许有颜色未用。副本要求 26 个互异顶点，允许额外宿主边。对参数 a、颜色使用数或染色对称性均未另加前提。",
+      "reviewer": "site-review-XZV7elO1kwBv9DvX0615aVESeoLyIQeWF7y0VD_c5_s",
+      "scope": "两组待判叶数的并集包括 12，因为 11≤12≤27 且 12≠15。取 a=12 和 t=3 只判定第二句的这一个实例。Problem 9.1 第一句另问最小失等叶数，Problem 9.2 涉及极限、线性超额以及其他颜色数和不平衡双星。 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8",
+      "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh，On (t−1)-chromatic Ramsey number of double stars，arXiv:2612.18292v1，2026 年 12 月 11 日。第 7 页第 9 节 Problem 9.1 第二句，公式按原排版转写。“Decide whether $R^3_2(D(a,a)) = 2a + 2$ in the remaining balanced cases $2 \\le a \\le 9$ and $a \\in \\{11,\\ldots,27\\} \\setminus \\{15\\}$.” https://arxiv.org/pdf/2612.18292v1#page=7"
+    },
+    "dependencies": "Target 只导入 Mathlib，使用 SimpleGraph.TopEdgeLabeling、labelGraph、简单图补图、Fin、Bool、和类型及单射。与原文等号的双向解释使用 Definition 1.1、双星的树阶下界以及同阶完全图在顶点换名下的等价；有限性可由原文 Corollary 3.2 得到。反例适用性使用固定 Trureturing 提交的 doubleStar、HasCopy、exists_six_witness 与 exists_blowup_avoiding。https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3",
+    "domains": "宿主顶点为 Fin 26，边为两互异顶点所构成的无序对。色集为 Fin 3，两组叶分别由各自的 Fin 12 标号，两个中心由 Bool 标号。实际目标固定宿主阶，定义中的可变宿主阶 n 只用于解释 Ramsey 数。",
+    "nonvacuity": "K_26 有 325 条边，存在常值染色及使用三种颜色的染色。源树与宿主均有 26 个顶点，单射存在。常值染色的任意顶点双射给出避开另外两种颜色的副本。上游模十四构造给出失败实例，证伪全称量词。",
+    "preparer": "site-publication-6183beb495451f9a058c627e2eb4911ee304d19a",
+    "reviewer": "site-review-XZV7elO1kwBv9DvX0615aVESeoLyIQeWF7y0VD_c5_s",
+    "source_sha256": "babdcaf30f4332f8c9144987782e3d4961c742d89a19b80ee859ee89e6c6ce24",
+    "target_digest": "e6f90cedd9b2247a47a90d1fd3656c7dacda53b821e1fb781c4631e762dea21e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "locator": "Page seven, Section Nine, the second sentence of Problem Nine dot One, the case of twelve leaves at each centre.",
+    "path": "README.md",
+    "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed the equality question. Trureturing's blow-up obstruction supplies an avoiding colouring of the complete graph on twenty-six vertices for the twelve-leaf case.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出取等问题。Trureturing 的膨胀构造为每侧十二叶的情形给出了二十六阶完全图上的反例染色。",
+    "revision": "6183beb495451f9a058c627e2eb4911ee304d19a",
+    "sha256": "babdcaf30f4332f8c9144987782e3d4961c742d89a19b80ee859ee89e6c6ce24"
+  },
+  "source_digest": "babdcaf30f4332f8c9144987782e3d4961c742d89a19b80ee859ee89e6c6ce24",
+  "sources": {
+    "README.md": {
+      "sha256": "babdcaf30f4332f8c9144987782e3d4961c742d89a19b80ee859ee89e6c6ce24"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ χ : SimpleGraph.TopEdgeLabeling (Fin 26) (Fin 3),\n    ∃ (c : Fin 3) (f : (Bool ⊕ (Fin 12 ⊕ Fin 12)) ↪ Fin 26),\n      let G : SimpleGraph (Fin 26) := (χ.labelGraph c)ᶜ\n      G.Adj (f (.inl false)) (f (.inl true)) ∧\n      (∀ i : Fin 12, G.Adj (f (.inl false)) (f (.inr (.inl i)))) ∧\n      (∀ i : Fin 12, G.Adj (f (.inl true)) (f (.inr (.inr i))))\n",
+    "state": "preparing",
+    "target_digest": "e6f90cedd9b2247a47a90d1fd3656c7dacda53b821e1fb781c4631e762dea21e"
+  },
+  "target_id": "proposition"
+}
