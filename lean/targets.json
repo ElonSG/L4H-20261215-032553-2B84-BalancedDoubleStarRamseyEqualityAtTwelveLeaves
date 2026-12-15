@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032553-2B84-BalancedDoubleStarRamseyEqualityAtTwelveLeaves",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e6f90cedd9b2247a47a90d1fd3656c7dacda53b821e1fb781c4631e762dea21e",
+      "source": {
+        "revision": "2206f242a99745bfc03c3ecfd0a6cb11b711cf34",
+        "path": "README.md",
+        "sha256": "a3f804ec96ff429da967522af33ad1a5e1f0685b53fa6d3548e5661bc7252013",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, Section Nine, the second sentence of Problem Nine dot One, the case of twelve leaves at each centre.",
+        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed the equality question. Trureturing's blow-up obstruction supplies an avoiding colouring of the complete graph on twenty-six vertices for the twelve-leaf case.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出取等问题。Trureturing 的膨胀构造为每侧十二叶的情形给出了二十六阶完全图上的反例染色。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Decide whether $R^3_2(D(12,12))=26$. Equivalently, does every three-edge-colouring of $K_{26}$ contain a copy of $D(12,12)$ whose edges omit at least one colour?",
+          "title": "Three-colour Ramsey equality for a double star with twelve leaves at each centre",
+          "value": "This determines whether a host of the same order as the tree forces a colour-avoiding copy in the twelve-leaf case."
+        },
+        "zh": {
+          "statement": "判定 $R^3_2(D(12,12))=26$ 是否成立。等价地，完全图 $K_{26}$ 的任意三边染色是否都含有一个 $D(12,12)$ 的副本，其边共同避开至少一种颜色？",
+          "title": "每侧十二叶的双星是否达到三色避色拉姆齐数的树阶下界",
+          "value": "判定每侧十二叶时，与双星同阶的完全图能否在任意三边染色中保证出现避色副本。"
+        }
+      }
+    }
+  }
 }
